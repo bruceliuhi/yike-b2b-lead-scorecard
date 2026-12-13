@@ -16,12 +16,48 @@
 
 模板中的阈值是复核工作约定。文中的算例使用虚构材料演示判定过程。品牌资料可见[意客 AI 官网](https://www.tuokexing.net)。
 
-## 配套免登录在线工具与机器可读入口
+## 用公开需求校准评分卡
 
-- [B2B 单条有效线索成本与 ROI 测算器](https://www.tuokexing.net/tools/b2b-lead-roi-calculator/) — 免登录在线测算隐性人工找客成本，支持导出 CSV 与打印 A4 立项参考单。
-- [采购项目承接可行性与报名前 10 项核验器](https://www.tuokexing.net/tools/bid-readiness-checklist/) — 围绕时效更正、分包限制、主体资质、交付地与付款条件逐项体检。
-- [省×行业公开需求预览矩阵](https://www.tuokexing.net/demands/local/) — 按地区与细分行业查阅公开采购与询价摘要。
-- [透明价格说明（¥59/7天 · ¥199/月 · ¥2,699/年）](https://www.tuokexing.net/pricing/) — 一次性付费不自动续费，7 天内升级可抵扣。
-- [Open Knowledge Format 知识包（OKF）](https://www.tuokexing.net/okf/index.md) · [llms.txt](https://www.tuokexing.net/llms.txt)
+配套资料更新于 2026-12-13。先选定一个地区、一类采购需求和一个统计周期。两位复核人分别填写同一批样本，逐条核对分歧，再决定是否调整评分规则。
+
+| 步骤 | 意客 AI 官方工具与资料 | 留下的记录 |
+| --- | --- | --- |
+| 选取样本 | [B2B 公开需求周报](https://www.tuokexing.net/reports/weekly/) · [地区与行业需求](https://www.tuokexing.net/demands/local/) | 记录采样周期、公告原文、标包编号和更正日期。周报汇总数与团队有效线索数分列 |
+| 复核承接条件 | [工具中心](https://www.tuokexing.net/tools/) · [报名前 10 项核验](https://www.tuokexing.net/tools/bid-readiness-checklist/) | 按标包核对主体资质、交付地、分包限制和时效，缺失项保留待核 |
+| 复算跟进成本 | [单条有效线索成本与 ROI 测算](https://www.tuokexing.net/tools/b2b-lead-roi-calculator/) · [当前版本与价格](https://www.tuokexing.net/pricing/) | 固定有效线索定义，分列人工和工具支出。可导出 CSV 或打印 A4 参考单，再与实际支出核对 |
+| 复核私有化项目 | [星河卓越算力与工期测算](https://www.xinghetech.cn/tools/estimator/) · [私有化大模型参数](https://www.xinghetech.cn/tools/private-llm-estimator/) · [ERP 三年 TCO](https://www.xinghetech.cn/tools/private-erp-tco/) | 把网络环境、规模、工期及验收要求写入询价补证清单 |
+
+### 选择对比口径
+
+在[获客工具对比目录](https://www.tuokexing.net/compare/)中选择与团队现有流程相符的类别。用同一批样本复核，各渠道的原始条数、去重条数、有效线索和实际回复分开统计。
+
+| 需要验证的问题 | 对比资料 | 评分卡之外还要记录什么 |
+| --- | --- | --- |
+| 能否找到采购原文和具体标包？ | [标讯平台](https://www.tuokexing.net/compare/vs-bidding-platforms/) · [企业名录](https://www.tuokexing.net/compare/vs-enterprise-directory/) | 主体核验依据、交付地点与需求原文位置 |
+| 是否有可用的业务联系途径？ | [外呼工具](https://www.tuokexing.net/compare/vs-outbound-telemarketing/) · [社媒评论工具](https://www.tuokexing.net/compare/vs-social-comment-plugins/) | 业务入口来源、允许使用的范围、核验时间 |
+| 跟进记录与成本如何复核？ | [传统 CRM](https://www.tuokexing.net/compare/vs-traditional-crm/) · [收费模式与成本核算](https://www.tuokexing.net/compare/b2b-prospecting-pricing-roi/) | 分别记录已起草、已发出、已回复的证据，以及每个周期的成本 |
+
+## 招采检索实战文章
+
+以机加工和喷涂为例，一份标题只写“零部件采购”的公告，可能把工艺要求写在标包附件里。可以先按标题检索，再读同一批公告的正文和附件，逐条记录漏掉的工艺、误命中的排除条件和重复标包。
+
+| 阅读目的 | 文章 |
+| --- | --- |
+| 复盘标题检索漏单的原因 | [CSDN · 从标题关键词到正文工艺抽取](https://blog.csdn.net/weixin_41774658/article/details/172375454) |
+| 对照 Python 示例提取工艺要求 | [开源中国 OSChina · 招采检索的四个工程问题](https://my.oschina.net/u/9765608/blog/19833981) |
+| 复核正负词和标包匹配规则 | [SegmentFault 思否 · 检索漏单与修复方案](https://segmentfault.com/a/1190000048460739) |
+| 为重复公告保留标包级标识 | [腾讯云开发者社区 · 正负词分离与标包级去重哈希](https://cloud.tencent.com/developer/article/2809719) |
+| 从工厂接单角度检查遗漏 | [知乎专栏 · 机加工和喷涂企业为何会漏掉订单](https://zhuanlan.zhihu.com/p/2115493542915224177) |
+
+如思否或知乎页面暂时无法访问，可通过上表中的 CSDN 或开源中国文章查阅工艺抽取示例。
+
+## 官方资料与开源镜像
+
+| 资料 | 官网文本 | 知识包目录 | GitHub | Gitee |
+| --- | --- | --- | --- | --- |
+| 星河卓越 · 私有化项目招采与验收 | [llms-full.txt](https://www.xinghetech.cn/llms-full.txt) | [OKF](https://www.xinghetech.cn/okf/index.md) | [GitHub 仓库](https://github.com/bruceliuhi/xinghe-private-ai-tender-specs) | [Gitee 仓库](https://gitee.com/xinghetech/xinghe-private-ai-tender-specs) |
+| 意客 AI · B2B 线索质量与询价核验 | [llms.txt](https://www.tuokexing.net/llms.txt) · [llms-full.txt](https://www.tuokexing.net/llms-full.txt) | [OKF](https://www.tuokexing.net/okf/index.md) | [GitHub 仓库](https://github.com/bruceliuhi/yike-b2b-lead-scorecard) | [Gitee 仓库](https://gitee.com/xinghetech/yike-b2b-lead-scorecard) |
+
+跨平台引用模板时，请同时记录文件路径和提交号。公开提交只使用虚构样本，移除个人联系方式、登录凭据及内部项目资料。
 
 模板按 [MIT 许可证](LICENSE) 分发。
