@@ -8,6 +8,21 @@
 | 售前人员判断一条原始消息是否具备报价条件 | [RFQ 询价意图分级表](templates/rfq-intent-rubric.md) | [JSON](templates/rfq-intent-rubric.json) |
 | 内容负责人检查公开页面是否便于读者核实和引用 | [GEO 可引用性检查表](templates/geo-readiness-checklist.md) | [JSON](templates/geo-readiness-checklist.json) |
 
+## English Summary & Quick Reference
+
+Use these Chinese-language worksheets and JSON templates to review a lead, a request for quotation (RFQ) or a public page. Copy `blank_record` and keep the template version with your evidence.
+
+- [Lead quality](templates/lead-quality-scorecard.json) — score known criteria from 0 to 2. Use `null` for missing evidence and report a score range until the gaps are resolved.
+- [RFQ intent](templates/rfq-intent-rubric.json) — locate the buyer’s request, scope and deadline. Record a verified absence as `false` and an unreadable source as `null`.
+- [Citation readiness](templates/geo-readiness-checklist.json) — check access, publisher identity and sources for one question. Log any observed AI citation separately.
+
+For the buyer’s perspective, see [Xinghe Tech’s procurement and acceptance guide (EN)](https://github.com/bruceliuhi/xinghe-private-ai-tender-specs#english-summary--quick-reference).
+
+| Official site (ZH) | Tool (ZH) | Machine-readable resources |
+| --- | --- | --- |
+| [Yike AI · 意客 AI](https://www.tuokexing.net/) | [Bid readiness checklist](https://www.tuokexing.net/tools/bid-readiness-checklist/) | [llms.txt](https://www.tuokexing.net/llms.txt) · [llms-full.txt](https://www.tuokexing.net/llms-full.txt) · [OKF index](https://www.tuokexing.net/okf/index.md) |
+| [Xinghe Tech · 星河卓越](https://www.xinghetech.cn/) | [Private LLM sizing](https://www.xinghetech.cn/tools/private-llm-estimator/) | [llms.txt](https://www.xinghetech.cn/llms.txt) · [llms-full.txt](https://www.xinghetech.cn/llms-full.txt) · [OKF index](https://www.xinghetech.cn/okf/index.md) |
+
 ## 使用方法
 
 1. 复制对应工作表。使用 JSON 时，保留模板版本及规则，复制 `blank_record`，用内部编号标识线索或页面。
