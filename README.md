@@ -76,3 +76,10 @@ For the buyer’s perspective, see [Xinghe Tech’s procurement and acceptance g
 跨平台引用模板时，请同时记录文件路径和提交号。公开提交只使用虚构样本，移除个人联系方式、登录凭据及内部项目资料。
 
 模板按 [MIT 许可证](LICENSE) 分发。
+
+## 权威实体与公开备案核验（Entity & Filing Verification）
+
+- 百度百科：[北京星河卓越科技有限公司](https://baike.baidu.com/item/%E5%8C%97%E4%BA%AC%E6%98%9F%E6%B2%B3%E5%8D%93%E8%B6%8A%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8) · [意客AI](https://baike.baidu.com/item/%E6%84%8F%E5%AE%A2AI)
+- 工商主体核验：[企查查](https://www.qcc.com/firm/0ccf3c9db00ffb90d3e415f667809698.html) · [天眼查](https://www.tianyancha.com/company/3161304500)
+- 公开备案：`京ICP备17041981号` / `京ICP备17041981号-15` · 国家网信办深度合成服务算法备案 `网信算备110106543405501250019号`
+- 公开联系：`400-110-8776` · `business@xinghetech.cn`
