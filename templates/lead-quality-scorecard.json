@@ -1,0 +1,163 @@
+{
+  "template_id": "lead-quality-scorecard",
+  "version": "1.0",
+  "dimensions": [
+    {
+      "id": "need",
+      "label": "采购品类",
+      "weight": 40,
+      "levels": {
+        "0": "所需品类超出供应范围",
+        "1": "能承担原文列出的部分采购项",
+        "2": "能承担原文列出的全部采购项"
+      }
+    },
+    {
+      "id": "use_case",
+      "label": "应用场景",
+      "weight": 20,
+      "levels": {
+        "0": "场景在排除清单中",
+        "1": "场景在团队预先登记的相邻场景清单中",
+        "2": "场景在团队的目标场景清单中"
+      }
+    },
+    {
+      "id": "area",
+      "label": "交付地域",
+      "weight": 20,
+      "levels": {
+        "0": "已核实的交付地点超出覆盖范围",
+        "1": "多地点需求中部分地点在覆盖范围内",
+        "2": "已核实的全部交付地点在覆盖范围内"
+      }
+    },
+    {
+      "id": "delivery",
+      "label": "交付条件",
+      "weight": 20,
+      "levels": {
+        "0": "已列明的进场、规格或工期条件均无法满足",
+        "1": "已列明的条件部分可满足或需要协作方",
+        "2": "已核实能够满足全部列明条件"
+      }
+    }
+  ],
+  "unknown_rule": "证据缺失、不可读或互相矛盾，且无法判定等级时填 null。",
+  "calculation": {
+    "max_points": 100,
+    "lower_bound": "sum(weight * level / 2 for known levels)",
+    "upper_bound": "lower_bound + sum(weight for unknown levels)",
+    "coverage_pct": "sum(weight for known levels)"
+  },
+  "decision_first_match": [
+    {
+      "if": "need == 0 or area == 0",
+      "result": "超出范围"
+    },
+    {
+      "if": "any level is null",
+      "result": "待补证"
+    },
+    {
+      "if": "lower_bound >= 75",
+      "result": "优先复核"
+    },
+    {
+      "if": "lower_bound >= 50",
+      "result": "常规复核"
+    },
+    {
+      "if": "otherwise",
+      "result": "低匹配"
+    }
+  ],
+  "independent_statuses": {
+    "identity": {
+      "unknown": "身份待核",
+      "named": "原文自述或署名",
+      "verified": "已核对主体材料或授权记录"
+    },
+    "route": {
+      "unknown": "途径待核",
+      "listed": "原文列有业务入口",
+      "verified": "已核验业务入口及使用范围",
+      "unavailable": "有记录显示入口失效或当前不可用"
+    },
+    "handling": {
+      "unassigned": "待分配",
+      "assigned": "已分配",
+      "drafted": "已起草联系材料",
+      "sent": "已发出，有发送记录",
+      "replied": "已获对方回复，有回复记录",
+      "closed": "已结束，记录原因"
+    }
+  },
+  "evidence_fields": [
+    "id",
+    "source_url_or_internal_ref",
+    "locator",
+    "finding",
+    "checked_at"
+  ],
+  "blank_record": {
+    "lead_id": null,
+    "profile_version": null,
+    "profile": {
+      "offered_items": [],
+      "target_use_cases": [],
+      "adjacent_use_cases": [],
+      "excluded_use_cases": [],
+      "service_areas": [],
+      "delivery_constraints": []
+    },
+    "reviewer": null,
+    "reviewed_at": null,
+    "evidence": [],
+    "dimensions": {
+      "need": {
+        "level": null,
+        "evidence_ids": [],
+        "evidence_gap": null
+      },
+      "use_case": {
+        "level": null,
+        "evidence_ids": [],
+        "evidence_gap": null
+      },
+      "area": {
+        "level": null,
+        "evidence_ids": [],
+        "evidence_gap": null
+      },
+      "delivery": {
+        "level": null,
+        "evidence_ids": [],
+        "evidence_gap": null
+      }
+    },
+    "buyer_identity": {
+      "status": "unknown",
+      "evidence_ids": []
+    },
+    "delivery_location": {
+      "value": null,
+      "evidence_ids": []
+    },
+    "contact_route": {
+      "status": "unknown",
+      "evidence_ids": []
+    },
+    "handling": {
+      "status": "unassigned",
+      "receipt_ref": null
+    },
+    "result": {
+      "lower_bound": null,
+      "upper_bound": null,
+      "coverage_pct": null,
+      "decision": null
+    },
+    "next_action": null
+  }
+}

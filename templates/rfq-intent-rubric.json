@@ -1,0 +1,156 @@
+{
+  "template_id": "rfq-intent-rubric",
+  "version": "1.0",
+  "signal_values": [
+    true,
+    false,
+    null
+  ],
+  "signals": [
+    {
+      "id": "readable",
+      "label": "原文可核查",
+      "test": "能回看发布方原文或可追溯的授权原件，并定位到原句。"
+    },
+    {
+      "id": "quote_ask",
+      "label": "买方请求报价",
+      "test": "原文明确请供应方报价格、报单价或递交报价材料。"
+    },
+    {
+      "id": "scope_defined",
+      "label": "报价范围可辨认",
+      "test": "同时给出品类或服务内容，以及数量、规格、计量口径或明确的工作边界之一。"
+    },
+    {
+      "id": "deadline_stated",
+      "label": "报价截止时间可定位",
+      "test": "原文给出能落实到日期、适用时区或当地时间的报价响应期限。"
+    },
+    {
+      "id": "route_stated",
+      "label": "报价递交途径可定位",
+      "test": "原文载明对应项目的业务递交入口或指定业务渠道。"
+    }
+  ],
+  "roles": {
+    "buyer": "采购方或有据可查的受托采购方",
+    "seller": "供应方自荐或销售报价广告",
+    "unknown": "发言者角色待核"
+  },
+  "grade_first_match": [
+    {
+      "if": "readable != true or role == unknown",
+      "grade": "U",
+      "label": "待核原文或买方身份",
+      "action": "回到原发布记录或授权原件，确认谁在说话。"
+    },
+    {
+      "if": "role == seller",
+      "grade": "L0",
+      "label": "供应方自荐",
+      "action": "归入供方信息，保留原文。"
+    },
+    {
+      "if": "quote_ask == null",
+      "grade": "U",
+      "label": "待核是否询价",
+      "action": "核对原句与上下文中的报价请求。"
+    },
+    {
+      "if": "quote_ask == false",
+      "grade": "L1",
+      "label": "一般需求或咨询",
+      "action": "记录话题，等待具体报价请求。"
+    },
+    {
+      "if": "scope_defined != true",
+      "grade": "L2",
+      "label": "已询价，报价范围待补",
+      "action": "核对品类、规格、数量或工作边界。"
+    },
+    {
+      "if": "deadline_stated == true and route_stated == true",
+      "grade": "L4",
+      "label": "已给出报价范围和递交安排",
+      "action": "核对最新更正、截止时间和项目状态。"
+    },
+    {
+      "if": "otherwise",
+      "grade": "L3",
+      "label": "报价范围已明确",
+      "action": "确认截止时间或递交途径，并区分缺失与未核。"
+    }
+  ],
+  "lifecycle_first_match": [
+    {
+      "value": "withdrawn",
+      "test": "原发布方已撤回、取消",
+      "action": "归档并附撤回依据。"
+    },
+    {
+      "value": "closed",
+      "test": "已过报价截止时间，或原发布方已公告关闭",
+      "action": "归档，记录截至本次核验采用的原件版本。"
+    },
+    {
+      "value": "open",
+      "test": "原件明确在受理中且核验时仍有效",
+      "action": "可按对应等级准备下一步。"
+    },
+    {
+      "value": "unknown",
+      "test": "受理状态缺少可核原件或存在冲突",
+      "action": "先复核时效。"
+    }
+  ],
+  "evidence_fields": [
+    "id",
+    "source_url_or_internal_ref",
+    "locator",
+    "finding",
+    "checked_at"
+  ],
+  "blank_record": {
+    "record_id": null,
+    "reviewer": null,
+    "as_of": null,
+    "role": "unknown",
+    "signals": {
+      "readable": {
+        "value": null,
+        "evidence_ids": [],
+        "evidence_gap": null
+      },
+      "quote_ask": {
+        "value": null,
+        "evidence_ids": [],
+        "evidence_gap": null
+      },
+      "scope_defined": {
+        "value": null,
+        "evidence_ids": [],
+        "evidence_gap": null
+      },
+      "deadline_stated": {
+        "value": null,
+        "evidence_ids": [],
+        "evidence_gap": null
+      },
+      "route_stated": {
+        "value": null,
+        "evidence_ids": [],
+        "evidence_gap": null
+      }
+    },
+    "role_evidence_ids": [],
+    "evidence": [],
+    "deadline_at": null,
+    "route_ref": null,
+    "lifecycle": "unknown",
+    "lifecycle_evidence_ids": [],
+    "result_grade": null,
+    "next_action": null,
+    "fields_to_verify": []
+  }
+}

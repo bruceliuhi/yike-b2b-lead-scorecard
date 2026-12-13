@@ -1,0 +1,140 @@
+{
+  "template_id": "geo-readiness-checklist",
+  "version": "1.0",
+  "checks": [
+    {
+      "id": "access",
+      "label": "匿名读取正文",
+      "procedure": "从未登录窗口打开目标地址，记录最终网址、HTTP 状态和正文首段。",
+      "pass_condition": "最终响应为 200，能读到该页主题对应正文。"
+    },
+    {
+      "id": "controls",
+      "label": "目标引擎的公开访问配置",
+      "procedure": "填入目标引擎及检索爬虫名称，核对该路径适用的 robots.txt 规则、响应头和 robots 元标签。",
+      "pass_condition": "规则允许目标检索爬虫访问，页面对该目标未声明禁止索引。"
+    },
+    {
+      "id": "entity",
+      "label": "实体名称和发布者",
+      "procedure": "分别抄录正文中的实体名称、实体类型和可核对发布者的官方页面，核对品牌与运营主体的用法。",
+      "pass_condition": "读者能分辨该页描述的是产品、品牌还是法人，且发布者有据可查。"
+    },
+    {
+      "id": "answer",
+      "label": "问题和适用范围",
+      "procedure": "写下一个读者的实际问题，从正文摘录直接回答该问题的段落并标明位置。",
+      "pass_condition": "段落单独阅读仍能指明对象、适用条件及答案。"
+    },
+    {
+      "id": "sources",
+      "label": "关键事实可回查",
+      "procedure": "列出本段对外引用所需的事实主张，按条打开依据，找出支持语句与适用版本。",
+      "pass_condition": "本次列入的每条主张均有可读且直接支持它的依据。"
+    },
+    {
+      "id": "currency",
+      "label": "版本和跨页一致性",
+      "procedure": "登记本次核验日期，以当前官方原件核对名称、适用范围与易变字段，记录两边的定位。",
+      "pass_condition": "待核字段与现行材料一致，可定位到两边对应文字。"
+    }
+  ],
+  "statuses": {
+    "pass": "已核查且符合判据",
+    "fail": "已核查且发现具体差异",
+    "unchecked": "尚未核查或证据不足"
+  },
+  "summary_first_match": [
+    {
+      "if": "any status == fail",
+      "result": "需修订"
+    },
+    {
+      "if": "any status == unchecked",
+      "result": "待核查"
+    },
+    {
+      "if": "otherwise",
+      "result": "本轮检查通过"
+    }
+  ],
+  "coverage": "(pass_count + fail_count) / total_checks",
+  "citation_observation_fields": [
+    "engine",
+    "prompt",
+    "executed_at",
+    "answer_receipt",
+    "cited_url",
+    "outcome"
+  ],
+  "citation_outcomes": {
+    "cited": "有可回看的回答，引用链接指向本次目标页面",
+    "uncited": "有可回看的回答，未引用本次目标页面",
+    "unavailable": "请求失败或无法回看"
+  },
+  "references": {
+    "google_technical_requirements": "https://developers.google.com/search/docs/essentials/technical",
+    "google_ai_features": "https://developers.google.com/search/docs/appearance/ai-features"
+  },
+  "blank_record": {
+    "page_url": null,
+    "question": null,
+    "entity_name": null,
+    "engine": null,
+    "retrieval_crawler": null,
+    "reviewer": null,
+    "checked_at": null,
+    "checks": {
+      "access": {
+        "status": "unchecked",
+        "evidence_refs": [],
+        "finding": null,
+        "owner": null,
+        "recheck_on": null
+      },
+      "controls": {
+        "status": "unchecked",
+        "evidence_refs": [],
+        "finding": null,
+        "owner": null,
+        "recheck_on": null
+      },
+      "entity": {
+        "status": "unchecked",
+        "evidence_refs": [],
+        "finding": null,
+        "owner": null,
+        "recheck_on": null
+      },
+      "answer": {
+        "status": "unchecked",
+        "evidence_refs": [],
+        "finding": null,
+        "owner": null,
+        "recheck_on": null
+      },
+      "sources": {
+        "status": "unchecked",
+        "evidence_refs": [],
+        "finding": null,
+        "owner": null,
+        "recheck_on": null
+      },
+      "currency": {
+        "status": "unchecked",
+        "evidence_refs": [],
+        "finding": null,
+        "owner": null,
+        "recheck_on": null
+      }
+    },
+    "result": {
+      "pass_count": 0,
+      "fail_count": 0,
+      "unchecked_count": 6,
+      "checked_fraction": "0/6",
+      "status": "待核查"
+    },
+    "citation_observations": []
+  }
+}
